@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --royal-frame: #f2f6fc;
+    --royal-sheet: #ffffff;
+    --royal-surface: #f7f9fe;
+    --royal-surface-hover: #eef3fd;
+    --royal-border: #dce5f5;
+    --royal-border-strong: #bfd0ee;
+    --royal-ink: #0b1633;
+    --royal-muted: #435478;
+    --royal-subtle: #526488;
+    --royal-accent: #2246c7;
+    --royal-accent-hover: #1b38a3;
+    --royal-accent-bright: #4169e1;
+    --royal-accent-soft: #e9effd;
+    --royal-accent-ring: rgba(34, 70, 199, 0.22);
+    --royal-deep: #112466;
+  }
+
+  .dark {
+    --royal-frame: #060b18;
+    --royal-sheet: #0c1428;
+    --royal-surface: #111c36;
+    --royal-surface-hover: #172547;
+    --royal-border: #1b2a4d;
+    --royal-border-strong: #2b4275;
+    --royal-ink: #edf2ff;
+    --royal-muted: #9eb3dc;
+    --royal-subtle: #8da2cc;
+    --royal-accent: #4f77ff;
+    --royal-accent-hover: #6b8eff;
+    --royal-accent-bright: #5e84ff;
+    --royal-accent-soft: rgba(79, 119, 255, 0.14);
+    --royal-accent-ring: rgba(79, 119, 255, 0.32);
+    --royal-deep: #dbe6ff;
+  }
+
+  html {
+    font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--royal-frame);
+    color: var(--royal-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--royal-accent);
+    color: #ffffff;
+  }
+
+  .tabular-id {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom refined scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--royal-border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--royal-accent-bright);
+}
+
+/* Subtle organic animations */
+@keyframes royal-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes royal-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-royal-float {
+  animation: royal-float 3.6s ease-in-out infinite;
+}
+
+.animate-royal-ring {
+  animation: royal-pulse-ring 3s ease-in-out infinite;
+}
+
+.animate-drawer-in {
+  animation: drawer-slide-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Crisp sprite rendering for pixel-based animated official sprites */
+.sprite-crisp {
+  image-rendering: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-royal-float,
+  .animate-royal-ring,
+  .animate-drawer-in {
+    animation: none !important;
+  }
+}
